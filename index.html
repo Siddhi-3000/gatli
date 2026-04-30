@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday 🎉</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            text-align: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            color: white;
+            margin: 20px 0;
+        }
+
+        .container {
+            margin: auto;
+        }
+
+        .cards {
+            display: grid;
+            gap: 16px;
+            margin-top: 20px;
+
+            /* Default: 1 column (mobile) */
+            grid-template-columns: 1fr;
+        }
+
+        /* Tablet → 2 columns */
+        @media (min-width: 600px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Desktop → max 3 columns */
+        @media (min-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .card {
+            background: white;
+            padding: 16px;
+            border-radius: 14px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+            word-wrap: break-word;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card p {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            line-height: 1.4;
+        }
+
+        .from {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #ff4d6d;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile fine tuning */
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎂 Happy Birthday Pooja🎉</h1>
+
+<div class="container">
+    <div class="cards" id="cards"></div>
+</div>
+
+<script>
+    const messages = [
+        {
+            from: "Siddhi",
+            text: "Happiesttt b'day POOJA..my best frnd..my concert partner...my dance partner....my foodie partner..😘❤  I hope your this b'day and every b'day be special for youuu...as an frnd you have always been there for me... I wish you are with me in future too...you are such a cutie piee...loudy, energetic, cheerful, kind... Pls always be loudyyy... Silence doesn't suit youuu... But yesss in silence also I'll be there with youu... Even silence doesn't feel burdened with youuu...youu look cutest when youu smile...i love your smile...I'm so proud of youu... you're already such a strong person.. And also the kind one tooo...so be Proud of yourself... Uncle will also be always proud of youuu...aayu will always be having an cool akka...we are gonna complete all our wishes✊❤... Traveling around the world✈️️... Attending arijit's concert🌟...having fun...attending each other's weddings...you can always count on me🫶🏻❤️... I will always be there for youuu... Whenever youu need meee...once again Happiesttt b'dayyyyy gurlllllllll... Emjoyyy yourrr dayyyyyyy😘❤🌟"
+        },
+        { 
+            from: "Pranali", 
+            text: "Happiest Birthday, Pooja!!💓🫶🏻 As long as I have a best friend like you by my side, anything feels possible. 💕 I got a best friend and sister in one person, and that's you. 💞😚 I can share anything with you without any hesitation 🥹 and yes, I'm never gonna call you by your name; you will always be takli for me, even if your hair touches the floor, haha...😂 I'm missing our hihaha and those days when you came for cooking lessons from me. 😂😂 No matter how long we are apart, our bond will always remain the same. 💗🤌🏻 No matter how many friends are in my life, you will always have a special place in my heart. ❤️🎀 I was, I am, and I will be there for you in any situation... 💌 I'm lucky to have you as my best friend. 🫂💗 Loveee you from the bottom of my heart, Takliiiii!!❤️😘🧿"
+        },
+        {
+            from: "Ritika",
+            text: "Wishing you a very happy birthday Poojaaaaaaaaaaaaaa❤️❤️ God bless you 🫂 God nhi ritika bless you 😂😂 Ky ch lihu yrr tuzya sathi pages pn kami padtil 😂....tari lihte kahi tari 🤭 aapla bhetna he unexpected like 11th la bhetlo ani ajun hi aapn sobat ahot ani rahnar Samjla na 🤨 yrr te 2 years kase gele kahi Samjla ch nhi...as vatt yrr parat tech divas yavet Ani aapn parat tashi ch majja masti karavi..1st bench la basun jitki majja keli ahe na I swear te divas aathvle na ki hasayla yeta ani aathvan hi yete 🥹...tuz te mala takli bolna , rusun basna , maramari karna , tulu classes ghenar..je ajun tu complete nhi kela ahes 😒😂 he sarv aathavta ree 😭😭 nehmi bhetnare aapn aata kiti mahine zale tari bhetat nhi ahot 😭😭 kadhi tari time kadh ree 🥲🥲 khup divas zale bhetlo nhi ahot khup kahi share karaych ahe ree 😂 titkya shivya pn deshil tu ik 🥲😅..pn tari yrr 😭...Ani hooo maza neer dosa, kori roti Ani kori sukka kadhi deteys 😁 mala pahijeeeeeee😭😭 nhi tr jiv gheil me tuza kutreee 😭😂",
+            imageUrl: ""
+        },
+        {
+            from: "Advait", 
+            text: "Happy Birthday Gatli 👹👹 Ek varsh mothi jhalis jara hope jara akal aali asel aani maajha doka kahna aani rakt pina band karshil ashi aasha."
+        },
+        {
+            from: "Devendra Sir", 
+            text: "Happy birthday Pooja ❤️🎉🎂 God bless you 🙏😇  Blessed to have you as a student 🙏 The only student who beat sir 😂🎊"
+        },
+        {
+            from: "Chinmay", 
+            text: "Happy Birthday gatli malinga pgl batli  behana bhagvan tera bhala kare aur akaal  budhi aur accha dimag de jo proper use kar sake tu 🎉🥳🎂🎁❤️"
+        },
+    ];
+
+    const container = document.getElementById("cards");
+
+    messages.forEach(msg => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+            <p>${msg.text}</p>
+            <div class="from">— ${msg.from}</div>
+        `;
+
+        container.appendChild(card);
+    });
+</script>
+
+</body>
+</html>
